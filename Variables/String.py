@@ -7,7 +7,7 @@ class Employee:
         else:
             raise ValueError("Invalid salary")
     def show(self):
-        print(f"{self.name} earns {self.salary} at {self.company}")
+        print(self)
     def give_raise(self, amount):
         self.salary = self.salary + amount
     @classmethod
@@ -20,6 +20,8 @@ class Employee:
     @staticmethod
     def is_valid_salary(amount):
         return amount > 0
+    def __str__(self):
+        return f"{self.name} earns {self.salary}"
 print(Employee.is_valid_salary(4000))
 print(Employee.is_valid_salary(-12))
 e1 = Employee("Chaitra",50000)
@@ -33,8 +35,8 @@ except ValueError as err:
     print("Error:" , err)
 e4.show()
 Employee.change_company("Google")
-e1.show()
-e2.show()
+print(e1)
+print(e2)
 e1.give_raise(6000)
 e2.give_raise(4000)
 e1.show()
