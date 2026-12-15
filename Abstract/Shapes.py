@@ -1,0 +1,28 @@
+from abc  import ABC, abstractmethod
+class Shape(ABC):
+    @abstractmethod
+    def area(self):
+        pass
+class Circle(Shape):
+    def __init__(self,radius):
+        self.radius = radius
+    def area(self):
+        return 3.14 * self.radius * self.radius
+class Rectangle(Shape):
+    def __init__(self,length,breath):
+        self.length = length
+        self.breath = breath
+    def area(self):
+        return self.length * self.breath
+class Triangle(Shape):
+    def __init__(self,base,height):
+        self.base = base
+        self.height = height
+    def area(self):
+        return 0.5 * self.base * self.height
+c = Circle(34)
+r = Rectangle(23,45)
+t = Triangle(23,34)
+shapes = [c, r, t]
+for i in shapes:
+    print(i.area())
